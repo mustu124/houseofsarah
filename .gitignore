@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+.vercel/
+# Never commit env files (they may hold keys). Only the empty template is tracked.
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Original source material (large HEIC/PDF files) - the site uses the
+# compressed WebP copies in public/. Keep originals out of git.
+House of Sarah -*/
+Moodboard.pdf
+Untitled spreadsheet.pdf
+assets/
+
+# Python cache
+__pycache__/
