@@ -118,6 +118,15 @@ alter table public.categories        enable row level security;
 alter table public.products          enable row level security;
 alter table public.homepage_sections enable row level security;
 
+-- Table privileges for the API roles. Newer Supabase projects no longer grant
+-- these automatically, and without them every request fails with
+-- "permission denied for table". The policies below still decide which rows
+-- each role can see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.site_settings, public.categories, public.products, public.homepage_sections to anon, authenticated;
+grant insert, update, delete on public.site_settings, public.categories, public.products, public.homepage_sections to authenticated;
+grant select on public.admin_users to authenticated;
+
 -- admin_users: a user can read only their own row. No write policies:
 -- rows are added from the SQL editor only (see the bottom of this file).
 drop policy if exists "admin_users read own" on public.admin_users;
