@@ -13,8 +13,23 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+/** "Label: text" at the start of a line becomes a bold label (plain text only, no HTML). */
+const LABEL_LINE = /^([A-Za-z][A-Za-z &/'’-]{0,38}):\s+(.+)$/;
+
+function descriptionLines(text) {
+  return String(text || "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
 function excerpt(text, max = 150) {
-  const t = String(text || "").replace(/\s+/g, " ").trim();
+  // Search/share snippet: skip the wash care line.
+  const t = descriptionLines(text)
+    .filter((l) => !/^wash care\s*:/i.test(l))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (t.length <= max) return t;
   return t.slice(0, max).replace(/\s+\S*$/, "") + "…";
 }
@@ -83,7 +98,16 @@ export default async function ProductPage({ params }) {
             {product.description && (
               <div className="pdp__desc">
                 <h2 className="pdp__label pdp__desc-title">Description</h2>
-                <p style={{ whiteSpace: "pre-line" }}>{product.description}</p>
+                {descriptionLines(product.description).map((line, i) => {
+                  const m = line.match(LABEL_LINE);
+                  return m ? (
+                    <p key={i}>
+                      <strong>{m[1]}:</strong> {m[2]}
+                    </p>
+                  ) : (
+                    <p key={i}>{line}</p>
+                  );
+                })}
               </div>
             )}
           </div>

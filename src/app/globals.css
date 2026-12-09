@@ -876,6 +876,11 @@ h4 {
   margin: 0 0 14px;
 }
 
+.pdp__desc strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .details {
   border-bottom: 1px solid var(--line);
 }

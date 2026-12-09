@@ -50,9 +50,10 @@ export const PRODUCT_CATEGORY = {
 /* =====================================================================
  * PRODUCTS
  * Prices are exactly as in the spreadsheet (whole rupees).
- * Descriptions are copied from the spreadsheet; only obvious typos are
- * fixed ("frompremium", "theskirtand", "It's" -> "Its", and stray spaces
- * before commas/full stops).
+ * Descriptions are the spreadsheet copy rearranged into short "Label: text"
+ * lines (one per line; the label shows in bold on the product page), with no
+ * new claims added. Every product ends with a "Wash care:" line; those care
+ * lines are standard guidance for each fabric, for the owner to confirm.
  * Photos: public/products/<slug>-<n>.webp, made by scripts/prepare-images.py.
  * ===================================================================== */
 const imgs = (slug, n) => Array.from({ length: n }, (_, i) => `/products/${slug}-${i + 1}.webp`);
@@ -63,119 +64,112 @@ const PRODUCTS = [
     name: "Pink Lemonade",
     price_inr: 2999,
     images: imgs("pink-lemonade", 2),
-    description: "Crafted from premium quality Poplin, this light weight fabric offers a comfortable feel with a structured non stretch finish",
+    description: "Fabric: Premium quality poplin, light weight and comfortable.\nFinish: Structured, non-stretch.\nWash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.",
   },
   {
     slug: "mint-reverie-set",
     name: "Mint Reverie Set",
     price_inr: 3599,
     images: imgs("mint-reverie-set", 2),
-    description:
-      "Crafted with premium quality Poplin which is breathable and non stretch. The belt features delicate butterfly hand embroidery and metallic rings.",
+    description: "Fabric: Premium quality poplin, breathable and non-stretch.\nDetails: Belt with delicate butterfly hand embroidery and metallic rings.\nWash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.",
   },
   {
     slug: "lavender-reverie-set",
     name: "Lavender Reverie Set",
     price_inr: 3599,
     images: imgs("lavender-reverie-set", 3),
-    description: "Crafted with premium quality poplin which is breathable and non stretch. The belt features delicate hand embroidery and metallic rings",
+    description: "Fabric: Premium quality poplin, breathable and non-stretch.\nDetails: Belt with delicate hand embroidery and metallic rings.\nWash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.",
   },
   {
     slug: "blush-green-set",
     name: "Blush Green Set",
     price_inr: 3499,
     images: imgs("blush-green-set", 4), // photo 4 shows the set with the skirt
-    description: "Premium quality breathable poplin fabric with structured non stretch finish, complemented by gold metallic button detailing.",
+    description: "Fabric: Premium quality breathable poplin.\nFinish: Structured, non-stretch.\nDetails: Gold metallic button detailing.\nWash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the buttons.",
   },
   {
     slug: "candy-rouge",
     name: "Candy Rouge",
     price_inr: 3499,
     images: imgs("candy-rouge", 3),
-    description: "Crafted with premium quality breathable poplin with non stretch finish with lace detailing on the skirt and metallic zip in the bomber jacket",
+    description: "Fabric: Premium quality breathable poplin, non-stretch.\nDetails: Lace detailing on the skirt and a metallic zip on the bomber jacket.\nWash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the lace and zip.",
   },
   {
     slug: "solenne",
     name: "Solenne",
     price_inr: 2899,
     images: imgs("solenne", 2),
-    description: "Crafted with premium quality breathable poplin with cotton lining and non stretch finish",
+    description: "Fabric: Premium quality breathable poplin with cotton lining.\nFinish: Non-stretch.\nWash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.",
   },
   {
     slug: "soleil-shirt",
     name: "Soleil Shirt",
     price_inr: 2599,
     images: imgs("soleil-shirt", 2),
-    description: "Crafted with premium quality breathable poplin with hand embroidery detailing",
+    description: "Fabric: Premium quality breathable poplin.\nDetails: Hand embroidery detailing.\nWash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.",
   },
   {
     slug: "cacao-muse",
     name: "Cacao Muse",
     price_inr: 1799,
     images: imgs("cacao-muse", 2),
-    description: "Crafted with premium quality cotton linen with structured non stretch finish and chunky metallic gold button detailing",
+    description: "Fabric: Premium quality cotton linen.\nFinish: Structured, non-stretch.\nDetails: Chunky metallic gold buttons.\nWash care: Hand wash cold or gentle machine wash inside out. Do not bleach. Iron on medium heat while slightly damp.",
   },
   {
     slug: "lunelle-skirt",
     name: "Lunelle Skirt",
     price_inr: 1999,
     images: imgs("lunelle-skirt", 2),
-    description: "Crafted with premium quality breathable poplin with structured non stretch finish and cotton lining.",
+    description: "Fabric: Premium quality breathable poplin with cotton lining.\nFinish: Structured, non-stretch.\nWash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.",
   },
   {
     slug: "ciel-set",
     name: "Ciel Set",
     price_inr: 2499,
     images: imgs("ciel-set", 2),
-    description: "Crafted with premium quality breathable poplin with non stretch finish. Comes with a shirt dress and a belt cum skirt.",
+    description: "Fabric: Premium quality breathable poplin, non-stretch.\nSet includes: A shirt dress and a belt cum skirt.\nWash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.",
   },
   {
     slug: "silver-lining",
     name: "Silver Lining",
     price_inr: 2699,
     images: imgs("silver-lining", 1),
-    description:
-      "Crafted from premium quality imported jute fabric, this vest style jacket features a rich textured finish with a structured silhouette. Enhanced with elegant button detailing a statement collar and distinctive belt detailing on the shoulders & back, it brings together refined craftsmanship & contemporary sophistication.",
+    description: "Fabric: Premium quality imported jute with a rich textured finish.\nSilhouette: Structured vest-style jacket.\nDetails: Elegant buttons, a statement collar and belt detailing on the shoulders and back.\nWash care: Dry clean only.",
   },
   {
     slug: "plum-pop",
     name: "Plum Pop",
     price_inr: 2499,
     images: imgs("plum-pop", 2),
-    description:
-      "Crafted from premium quality imported satin, this flowy skirt features a smooth lustrous finish with a beautiful fluid drape. Its light weight soft texture adds effortless movement and an elegant, graceful appeal.",
+    description: "Fabric: Premium quality imported satin, light weight and soft.\nSilhouette: Flowy skirt with a smooth, lustrous finish and a fluid drape.\nWash care: Dry clean recommended, or hand wash cold with a mild detergent. Do not wring. Dry in shade and iron on low heat on the reverse.",
   },
   {
     slug: "pink-sorbet",
     name: "Pink Sorbet",
     price_inr: 3199,
     images: imgs("pink-sorbet", 2),
-    description:
-      "Crafted from premium quality Poplin this ensemble features a structured figure-defining tube top paired with a beautiful flowy skirt. The skirt comes with a soft cotton lining for added comfort and complete opacity, ensuring a seamless blend of elegance and ease.",
+    description: "Fabric: Premium quality poplin.\nSilhouette: Structured, figure-defining tube top with a flowy skirt.\nDetails: The skirt has a soft cotton lining for comfort and full opacity.\nWash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.",
   },
   {
     slug: "plaid-drape",
     name: "Plaid Drape",
     price_inr: 3499,
     images: imgs("plaid-drape", 3), // photo 2 is the "Plaid Drape Set" shot
-    description:
-      "Crafted from premium quality heavyweight cotton, this plaid dress offers a breathable yet structured feel with a beautiful drape. Featuring elegant metallic brooch detailing at the waist, it adds a refined touch while ensuring comfort and effortless style.",
+    description: "Fabric: Premium quality heavyweight cotton, breathable yet structured.\nSilhouette: Plaid dress with a beautiful drape.\nDetails: Metallic brooch detailing at the waist.\nWash care: Dry clean recommended to protect the brooch. If hand washing, use cold water, do not wring, and dry in shade.",
   },
   {
     slug: "olive-hour",
     name: "Olive Hour",
     price_inr: 2499,
     images: imgs("olive-hour", 2),
-    description:
-      "Crafted from premium quality poly viscose fabric, this olive green pleated pant features a beautiful fluid drape and a naturally elegant fall. The wrinkle resistant fabric ensures a polished look while offering comfort and effortless sophistication.",
+    description: "Fabric: Premium quality poly viscose, wrinkle resistant.\nSilhouette: Olive green pleated pant with a fluid drape and an elegant fall.\nWash care: Gentle hand wash cold. Do not wring or tumble dry. Dry in shade and iron on low heat along the pleats if needed.",
   },
   {
     slug: "wine-whim",
     name: "Wine Whim",
     price_inr: 1999,
     images: imgs("wine-whim", 2),
-    description:
-      "Crafted from premium quality imported satin, this top features a soft flowy drape with a subtle sheen. The structured shoulder pads add definition to the silhouette, creating a perfect balance of fluidity and structure.",
+    description: "Fabric: Premium quality imported satin with a subtle sheen.\nSilhouette: Soft, flowy drape with structured shoulder pads.\nWash care: Dry clean recommended, or hand wash cold with a mild detergent. Do not wring. Dry in shade and iron on low heat on the reverse.",
   },
 ];
 

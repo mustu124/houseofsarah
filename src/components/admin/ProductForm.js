@@ -217,8 +217,19 @@ export default function ProductForm({ id }) {
           </div>
           <div className="field">
             <label htmlFor="p-desc">Description</label>
-            <textarea id="p-desc" className="a-input" rows={7} value={d.description} onChange={(e) => set("description", e.target.value)} />
-            <small className="a-hint">Line breaks are kept on the product page.</small>
+            <textarea
+              id="p-desc"
+              className="a-input"
+              rows={7}
+              value={d.description}
+              onChange={(e) => set("description", e.target.value)}
+              placeholder={"Fabric: …\nDetails: …\nWash care: …"}
+              aria-describedby="p-desc-hint"
+            />
+            <small className="a-hint" id="p-desc-hint">
+              One point per line, written as <b>Label: text</b> (for example Fabric, Finish, Details, Wash care). The label shows in bold on the product page.
+              {!/^\s*wash care\s*:/im.test(d.description) && <> Please add a <b>Wash care:</b> line.</>}
+            </small>
           </div>
           <div className="field">
             <span id="sizes-label">Sizes</span>
