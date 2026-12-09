@@ -82,6 +82,7 @@ export default async function ProductPage({ params }) {
 
             {product.description && (
               <div className="pdp__desc">
+                <h2 className="pdp__label pdp__desc-title">Description</h2>
                 <p style={{ whiteSpace: "pre-line" }}>{product.description}</p>
               </div>
             )}

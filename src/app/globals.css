@@ -865,6 +865,13 @@ h4 {
   border-top: 1px solid var(--line);
 }
 
+.pdp__desc-title {
+  font-family: var(--font-b);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+
 .pdp__desc p {
   margin: 0 0 14px;
 }
