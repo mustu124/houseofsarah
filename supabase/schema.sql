@@ -67,7 +67,8 @@ create index if not exists products_category_idx        on public.products (cate
 -- `config` holds the type-specific content (see src/lib/seed.js for examples).
 create table if not exists public.homepage_sections (
   id          uuid primary key default gen_random_uuid(),
-  type        text not null check (type in ('hero', 'marquee', 'category_grid', 'product_grid', 'banner', 'text', 'whatsapp_cta')),
+  type        text not null constraint homepage_sections_type_check
+              check (type in ('hero', 'marquee', 'category_grid', 'product_grid', 'banner', 'text', 'gallery', 'reviews', 'whatsapp_cta')),
   title       text,
   config      jsonb not null default '{}'::jsonb,
   position    integer not null default 0,
@@ -75,6 +76,12 @@ create table if not exists public.homepage_sections (
 );
 
 create index if not exists homepage_sections_position_idx on public.homepage_sections (position);
+
+-- Keep the list of section types current when this file is re-run on an
+-- existing database (create table above does nothing if the table exists).
+alter table public.homepage_sections drop constraint if exists homepage_sections_type_check;
+alter table public.homepage_sections add constraint homepage_sections_type_check
+  check (type in ('hero', 'marquee', 'category_grid', 'product_grid', 'banner', 'text', 'gallery', 'reviews', 'whatsapp_cta'));
 
 -- ---------------------------------------------------------------------
 -- updated_at on site_settings

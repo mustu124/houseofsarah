@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { deleteImages } from "@/lib/admin-images";
-import { normalizeConfig, safeHref, SECTION_TYPES, sectionSummary, TYPE_KEYS } from "@/lib/sections";
-import { SingleImage } from "./ImageField";
+import { MAX_GALLERY_IMAGES, MAX_REVIEWS, normalizeConfig, safeHref, SECTION_TYPES, sectionSummary, TYPE_KEYS } from "@/lib/sections";
+import { ImageList, SingleImage } from "./ImageField";
 
 /*
  * /admin/homepage: edits homepage_sections.
@@ -13,7 +13,10 @@ import { SingleImage } from "./ImageField";
  */
 
 const imageUrls = (type, config) =>
-  (SECTION_TYPES[type]?.fields || []).filter((f) => f.kind === "image").map((f) => config?.[f.key]).filter(Boolean);
+  (SECTION_TYPES[type]?.fields || [])
+    .filter((f) => f.kind === "image" || f.kind === "images")
+    .flatMap((f) => (f.kind === "images" ? config?.[f.key] || [] : [config?.[f.key]]))
+    .filter(Boolean);
 
 export default function SectionsTab({ sb, publish, notify }) {
   const [rows, setRows] = useState(null);
@@ -205,6 +208,51 @@ export default function SectionsTab({ sb, publish, notify }) {
   );
 }
 
+/** List of reviews: each has the review text and an optional name. Add, edit, reorder, remove. */
+function ReviewsField({ label, value, onChange, disabled, idPrefix }) {
+  const update = (i, k, v) => onChange(value.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+  const move = (i, d) => {
+    const next = [...value];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    onChange(next);
+  };
+  return (
+    <fieldset className="field a-grid__full a-reviews">
+      <legend>{label}</legend>
+      {value.length === 0 && <p className="a-hint">No reviews yet. The section stays hidden on the website until one is added.</p>}
+      <ol className="a-reviews__list">
+        {value.map((r, i) => (
+          <li key={i} className="a-reviews__item">
+            <div className="field">
+              <label htmlFor={`${idPrefix}-${i}-text`}>Review {i + 1}</label>
+              <textarea id={`${idPrefix}-${i}-text`} className="a-input" rows={4} value={r.text} onChange={(e) => update(i, "text", e.target.value)} disabled={disabled} />
+            </div>
+            <div className="field">
+              <label htmlFor={`${idPrefix}-${i}-name`}>Customer name (optional)</label>
+              <input id={`${idPrefix}-${i}-name`} className="a-input" value={r.name} onChange={(e) => update(i, "name", e.target.value)} disabled={disabled} />
+            </div>
+            <div className="a-actions">
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => move(i, -1)} disabled={disabled || i === 0} aria-label={`Move review ${i + 1} up`}>
+                ↑
+              </button>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => move(i, 1)} disabled={disabled || i === value.length - 1} aria-label={`Move review ${i + 1} down`}>
+                ↓
+              </button>
+              <button type="button" className="btn btn--danger btn--sm" onClick={() => onChange(value.filter((_, j) => j !== i))} disabled={disabled}>
+                Remove review {i + 1}
+              </button>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="btn btn--ghost btn--sm" onClick={() => onChange([...value, { text: "", name: "" }])} disabled={disabled || value.length >= MAX_REVIEWS}>
+        + Add a review
+      </button>
+      <small className="a-hint">Empty reviews are dropped when you save. Up to {MAX_REVIEWS}.</small>
+    </fieldset>
+  );
+}
+
 /** Inline form generated from the type's field definitions. */
 function SectionForm({ sb, row, categories, disabled, onCancel, onSave }) {
   const def = SECTION_TYPES[row.type];
@@ -252,6 +300,36 @@ function SectionForm({ sb, row, categories, disabled, onCancel, onSave }) {
                 maxSide={f.maxSide}
                 onBusyChange={setUploading}
               />
+            );
+          if (f.kind === "images")
+            return (
+              <div className="field a-grid__full" key={f.key}>
+                <span>{f.label}</span>
+                <ImageList
+                  sb={sb}
+                  images={v || []}
+                  onChange={(list) => set(f.key, list.slice(0, MAX_GALLERY_IMAGES))}
+                  folder="site"
+                  name={`${row.type}-${f.key}`}
+                  onBusyChange={setUploading}
+                />
+                <small className="a-hint">Up to {MAX_GALLERY_IMAGES} photos. Tall (portrait) photos look best; they are shown cropped to 3:4.</small>
+              </div>
+            );
+          if (f.kind === "reviews")
+            return <ReviewsField key={f.key} label={f.label} value={v || []} onChange={(list) => set(f.key, list)} disabled={off} idPrefix={id} />;
+          if (f.kind === "select")
+            return (
+              <div className="field" key={f.key}>
+                <label htmlFor={id}>{f.label}</label>
+                <select id={id} className="a-input" value={v} onChange={(e) => set(f.key, e.target.value)} disabled={off}>
+                  {f.options.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             );
           if (f.kind === "textarea")
             return (

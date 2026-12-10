@@ -18,7 +18,7 @@ export default function HowToOrderPage() {
             When you are ready, open your bag and tap <strong>Place order on WhatsApp</strong>. WhatsApp opens with your whole bag written out
             as one message. Press send.
           </li>
-          <li>We reply on WhatsApp to confirm availability, shipping and payment.</li>
+          <li>We reply on WhatsApp to confirm availability, shipping and payment. We ship PAN India.</li>
         </ol>
         <p>There is no payment and no account on this website. Your bag is saved only in this browser.</p>
         <p style={{ marginTop: 32 }}>

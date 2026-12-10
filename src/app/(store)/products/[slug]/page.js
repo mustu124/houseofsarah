@@ -24,9 +24,9 @@ function descriptionLines(text) {
 }
 
 function excerpt(text, max = 150) {
-  // Search/share snippet: skip the wash care line.
+  // Search/share snippet: skip the care instructions line.
   const t = descriptionLines(text)
-    .filter((l) => !/^wash care\s*:/i.test(l))
+    .filter((l) => !/^(wash care|care instructions)\s*:/i.test(l))
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
@@ -96,8 +96,9 @@ export default async function ProductPage({ params }) {
             />
 
             {product.description && (
-              <div className="pdp__desc">
-                <h2 className="pdp__label pdp__desc-title">Description</h2>
+              <details className="details pdp__desc" open>
+                <summary>Product details</summary>
+                <div className="details__body">
                 {descriptionLines(product.description).map((line, i) => {
                   const m = line.match(LABEL_LINE);
                   return m ? (
@@ -108,7 +109,8 @@ export default async function ProductPage({ params }) {
                     <p key={i}>{line}</p>
                   );
                 })}
-              </div>
+                </div>
+              </details>
             )}
           </div>
         </div>

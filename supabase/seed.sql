@@ -24,59 +24,39 @@ on conflict (slug) do update set name = excluded.name, image_url = excluded.imag
 insert into public.products (name, slug, description, price_inr, category_id, images, sizes, is_active, is_new, position)
 select v.name, v.slug, v.description, v.price_inr, c.id, v.images, v.sizes, v.is_active, v.is_new, v.position
 from (values
-  ('Pink Lemonade', 'pink-lemonade', 'Fabric: Premium quality poplin, light weight and comfortable.
-Finish: Structured, non-stretch.
-Wash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.', 2999, 'dresses', array['/products/pink-lemonade-1.webp', '/products/pink-lemonade-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 1),
-  ('Mint Reverie Set', 'mint-reverie-set', 'Fabric: Premium quality poplin, breathable and non-stretch.
-Details: Belt with delicate butterfly hand embroidery and metallic rings.
-Wash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.', 3599, 'sets', array['/products/mint-reverie-set-1.webp', '/products/mint-reverie-set-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 2),
-  ('Lavender Reverie Set', 'lavender-reverie-set', 'Fabric: Premium quality poplin, breathable and non-stretch.
-Details: Belt with delicate hand embroidery and metallic rings.
-Wash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.', 3599, 'sets', array['/products/lavender-reverie-set-1.webp', '/products/lavender-reverie-set-2.webp', '/products/lavender-reverie-set-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 3),
-  ('Blush Green Set', 'blush-green-set', 'Fabric: Premium quality breathable poplin.
-Finish: Structured, non-stretch.
-Details: Gold metallic button detailing.
-Wash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the buttons.', 3499, 'sets', array['/products/blush-green-set-1.webp', '/products/blush-green-set-2.webp', '/products/blush-green-set-3.webp', '/products/blush-green-set-4.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 4),
-  ('Candy Rouge', 'candy-rouge', 'Fabric: Premium quality breathable poplin, non-stretch.
-Details: Lace detailing on the skirt and a metallic zip on the bomber jacket.
-Wash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the lace and zip.', 3499, 'sets', array['/products/candy-rouge-1.webp', '/products/candy-rouge-2.webp', '/products/candy-rouge-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 5),
-  ('Solenne', 'solenne', 'Fabric: Premium quality breathable poplin with cotton lining.
-Finish: Non-stretch.
-Wash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.', 2899, 'tops', array['/products/solenne-1.webp', '/products/solenne-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 6),
-  ('Soleil Shirt', 'soleil-shirt', 'Fabric: Premium quality breathable poplin.
-Details: Hand embroidery detailing.
-Wash care: Hand wash cold separately or dry clean. Do not wring or bleach. Dry in shade and iron on the reverse, avoiding the embroidery.', 2599, 'tops', array['/products/soleil-shirt-1.webp', '/products/soleil-shirt-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 7),
-  ('Cacao Muse', 'cacao-muse', 'Fabric: Premium quality cotton linen.
-Finish: Structured, non-stretch.
-Details: Chunky metallic gold buttons.
-Wash care: Hand wash cold or gentle machine wash inside out. Do not bleach. Iron on medium heat while slightly damp.', 1799, 'tops', array['/products/cacao-muse-1.webp', '/products/cacao-muse-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 8),
-  ('Lunelle Skirt', 'lunelle-skirt', 'Fabric: Premium quality breathable poplin with cotton lining.
-Finish: Structured, non-stretch.
-Wash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.', 1999, 'bottoms', array['/products/lunelle-skirt-1.webp', '/products/lunelle-skirt-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 9),
-  ('Ciel Set', 'ciel-set', 'Fabric: Premium quality breathable poplin, non-stretch.
-Set includes: A shirt dress and a belt cum skirt.
-Wash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.', 2499, 'dresses', array['/products/ciel-set-1.webp', '/products/ciel-set-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 10),
-  ('Silver Lining', 'silver-lining', 'Fabric: Premium quality imported jute with a rich textured finish.
-Silhouette: Structured vest-style jacket.
-Details: Elegant buttons, a statement collar and belt detailing on the shoulders and back.
-Wash care: Dry clean only.', 2699, 'outerwear', array['/products/silver-lining-1.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 11),
-  ('Plum Pop', 'plum-pop', 'Fabric: Premium quality imported satin, light weight and soft.
-Silhouette: Flowy skirt with a smooth, lustrous finish and a fluid drape.
-Wash care: Dry clean recommended, or hand wash cold with a mild detergent. Do not wring. Dry in shade and iron on low heat on the reverse.', 2499, 'sets', array['/products/plum-pop-1.webp', '/products/plum-pop-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 12),
-  ('Pink Sorbet', 'pink-sorbet', 'Fabric: Premium quality poplin.
-Silhouette: Structured, figure-defining tube top with a flowy skirt.
-Details: The skirt has a soft cotton lining for comfort and full opacity.
-Wash care: Hand wash or gentle machine wash cold with similar colours. Do not bleach. Dry in shade and iron on medium heat.', 3199, 'sets', array['/products/pink-sorbet-1.webp', '/products/pink-sorbet-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 13),
-  ('Plaid Drape', 'plaid-drape', 'Fabric: Premium quality heavyweight cotton, breathable yet structured.
-Silhouette: Plaid dress with a beautiful drape.
-Details: Metallic brooch detailing at the waist.
-Wash care: Dry clean recommended to protect the brooch. If hand washing, use cold water, do not wring, and dry in shade.', 3499, 'dresses', array['/products/plaid-drape-1.webp', '/products/plaid-drape-2.webp', '/products/plaid-drape-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 14),
-  ('Olive Hour', 'olive-hour', 'Fabric: Premium quality poly viscose, wrinkle resistant.
-Silhouette: Olive green pleated pant with a fluid drape and an elegant fall.
-Wash care: Gentle hand wash cold. Do not wring or tumble dry. Dry in shade and iron on low heat along the pleats if needed.', 2499, 'bottoms', array['/products/olive-hour-1.webp', '/products/olive-hour-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 15),
-  ('Wine Whim', 'wine-whim', 'Fabric: Premium quality imported satin with a subtle sheen.
-Silhouette: Soft, flowy drape with structured shoulder pads.
-Wash care: Dry clean recommended, or hand wash cold with a mild detergent. Do not wring. Dry in shade and iron on low heat on the reverse.', 1999, 'tops', array['/products/wine-whim-1.webp', '/products/wine-whim-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 16)
+  ('Pink Lemonade', 'pink-lemonade', 'Silhouette & Fit: Crafted from premium quality Poplin, this light weight fabric offers a comfortable feel with a structured non stretch finish
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2999, 'dresses', array['/products/pink-lemonade-1.webp', '/products/pink-lemonade-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 1),
+  ('Mint Reverie Set', 'mint-reverie-set', 'Silhouette & Fit: Crafted with premium quality Poplin which is breathable and non stretch. The belt features delicate butterfly hand embroidery and metallic rings.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3599, 'sets', array['/products/mint-reverie-set-1.webp', '/products/mint-reverie-set-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 2),
+  ('Lavender Reverie Set', 'lavender-reverie-set', 'Silhouette & Fit: Crafted with premium quality poplin which is breathable and non stretch. The belt features delicate hand embroidery and metallic rings
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3599, 'sets', array['/products/lavender-reverie-set-1.webp', '/products/lavender-reverie-set-2.webp', '/products/lavender-reverie-set-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 3),
+  ('Blush Green Set', 'blush-green-set', 'Silhouette & Fit: Premium quality breathable poplin fabric with structured non stretch finish, complemented by gold metallic button detailing.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3499, 'sets', array['/products/blush-green-set-1.webp', '/products/blush-green-set-2.webp', '/products/blush-green-set-3.webp', '/products/blush-green-set-4.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 4),
+  ('Candy Rouge', 'candy-rouge', 'Silhouette & Fit: Crafted with premium quality breathable poplin with non stretch finish with lace detailing on the skirt and metallic zip in the bomber jacket
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3499, 'sets', array['/products/candy-rouge-1.webp', '/products/candy-rouge-2.webp', '/products/candy-rouge-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 5),
+  ('Solenne', 'solenne', 'Silhouette & Fit: Crafted with premium quality breathable poplin with cotton lining and non stretch finish
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2899, 'tops', array['/products/solenne-1.webp', '/products/solenne-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 6),
+  ('Soleil Shirt', 'soleil-shirt', 'Silhouette & Fit: Crafted with premium quality breathable poplin with hand embroidery detailing
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2599, 'tops', array['/products/soleil-shirt-1.webp', '/products/soleil-shirt-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 7),
+  ('Cacao Muse', 'cacao-muse', 'Silhouette & Fit: Crafted with premium quality cotton linen with structured non stretch finish and chunky metallic gold button detailing
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 1799, 'tops', array['/products/cacao-muse-1.webp', '/products/cacao-muse-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 8),
+  ('Lunelle Skirt', 'lunelle-skirt', 'Silhouette & Fit: Crafted with premium quality breathable poplin with structured non stretch finish and cotton lining.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 1999, 'bottoms', array['/products/lunelle-skirt-1.webp', '/products/lunelle-skirt-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 9),
+  ('Ciel Set', 'ciel-set', 'Silhouette & Fit: Crafted with premium quality breathable poplin with non stretch finish. Comes with a shirt dress and a belt cum skirt.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2499, 'dresses', array['/products/ciel-set-1.webp', '/products/ciel-set-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 10),
+  ('Silver Lining', 'silver-lining', 'Silhouette & Fit: Crafted from premium quality imported jute fabric, this vest style jacket features a rich textured finish with a structured silhouette. Enhanced with elegant button detailing a statement collar and distinctive belt detailing on the shoulders & back, it brings together refined craftsmanship & contemporary sophistication.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2699, 'outerwear', array['/products/silver-lining-1.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 11),
+  ('Plum Pop', 'plum-pop', 'Silhouette & Fit: Crafted from premium quality imported satin, this flowy skirt features a smooth lustrous finish with a beautiful fluid drape. Its light weight soft texture adds effortless movement and an elegant, graceful appeal.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2499, 'sets', array['/products/plum-pop-1.webp', '/products/plum-pop-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 12),
+  ('Pink Sorbet', 'pink-sorbet', 'Silhouette & Fit: Crafted from premium quality Poplin this ensemble features a structured figure-defining tube top paired with a beautiful flowy skirt. The skirt comes with a soft cotton lining for added comfort and complete opacity, ensuring a seamless blend of elegance and ease.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3199, 'sets', array['/products/pink-sorbet-1.webp', '/products/pink-sorbet-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 13),
+  ('Plaid Drape', 'plaid-drape', 'Silhouette & Fit: Crafted from premium quality heavyweight cotton, this plaid dress offers a breathable yet structured feel with a beautiful drape. Featuring elegant metallic brooch detailing at the waist, it adds a refined touch while ensuring comfort and effortless style.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 3499, 'dresses', array['/products/plaid-drape-1.webp', '/products/plaid-drape-2.webp', '/products/plaid-drape-3.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 14),
+  ('Olive Hour', 'olive-hour', 'Silhouette & Fit: Crafted from premium quality poly viscose fabric, this olive green pleated pant features a beautiful fluid drape and a naturally elegant fall. The wrinkle resistant fabric ensures a polished look while offering comfort and effortless sophistication.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 2499, 'bottoms', array['/products/olive-hour-1.webp', '/products/olive-hour-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 15),
+  ('Wine Whim', 'wine-whim', 'Silhouette & Fit: Crafted from premium quality imported satin, this top features a soft flowy drape with a subtle sheen. The structured shoulder pads add definition to the silhouette, creating a perfect balance of fluidity and structure.
+Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 1999, 'tops', array['/products/wine-whim-1.webp', '/products/wine-whim-2.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], true, true, 16),
+  ('Off Duty Track', 'off-duty-track', 'Care Instructions: Dry clean only or gentle cold hand wash inside-out; lay flat to dry.', 0, 'bottoms', array['/products/off-duty-track-1.webp', '/products/off-duty-track-2.webp', '/products/off-duty-track-3.webp', '/products/off-duty-track-4.webp']::text[], array['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']::text[], false, true, 17)
 ) as v(name, slug, description, price_inr, category_slug, images, sizes, is_active, is_new, position)
 left join public.categories c on c.slug = v.category_slug
 on conflict (slug) do update set name = excluded.name, description = excluded.description,
@@ -86,11 +66,13 @@ on conflict (slug) do update set name = excluded.name, description = excluded.de
 -- Sections have no natural key: only seed them into an empty table.
 insert into public.homepage_sections (type, title, config, position, is_visible)
 select * from (values
-  ('hero', 'The New Collection', '{"eyebrow":"House of Sarah","heading":"The New Collection","subheading":"Poplin, satin and linen in soft, sunny colours","image":"/hero/hero-desktop.webp","cta_label":"Shop now","cta_href":"/shop"}'::jsonb, 1, true),
-  ('marquee', null, '{"items":["Order on WhatsApp","Sizes XXS to XXL","Poplin, satin and linen","New arrivals"]}'::jsonb, 2, true),
+  ('hero', 'The New Collection', '{"eyebrow":"House of Sarah","heading":"The New Collection","subheading":"Poplin, satin and linen in soft, sunny colours","image":"/hero/hero-2026.webp","layout":"split","cta_label":"Shop now","cta_href":"/shop"}'::jsonb, 1, true),
+  ('marquee', null, '{"items":["Order on WhatsApp","Shipping PAN India","Sizes XXS to XXL","Poplin, satin and linen","New arrivals"]}'::jsonb, 2, true),
   ('category_grid', 'Shop by category', '{"title":"Shop by category"}'::jsonb, 3, true),
   ('product_grid', 'New arrivals', '{"title":"New arrivals","source":"new","limit":8}'::jsonb, 4, true),
-  ('whatsapp_cta', 'Order on WhatsApp', '{"heading":"Order on WhatsApp","text":"Have a question about a piece or your size? Send us a message on WhatsApp.","button_label":"Chat on WhatsApp"}'::jsonb, 5, true)
+  ('gallery', 'The House of Sarah Family', '{"title":"The House of Sarah Family","images":["/clients/client-1.webp","/clients/client-2.webp","/clients/client-3.webp","/clients/client-4.webp","/clients/client-5.webp","/clients/client-6.webp","/clients/client-7.webp"]}'::jsonb, 5, true),
+  ('reviews', 'Happy Customers', '{"title":"Happy Customers","items":[{"text":"Absolutely loved my experience with House of Sarah! The collection is so thoughtfully curated, effortlessly chic and beautifully designed. I love how each piece strikes the perfect balance between elegance, comfort and style. You can really see the love for women and attention to detail that goes into every outfit ⭐","name":""},{"text":"Love, love wearing the Blue Dress Shirt! 💙 My go-to chic outfit that feels like a second skin — effortlessly stylish, just the right amount of dressy, and best of all, no worrying about a Marilyn Monroe moment!","name":""},{"text":"Had such a lovely experience with House of Sarah! I absolutely love their approach to western wear. Their designs are fresh, playful and effortlessly stylish, with such interesting silhouettes and thoughtful little details that make each piece stand out. I own their white and lilac skirt set with the butterfly belt and absolutely love it. Definitely a brand to watch out for! ❤","name":""}]}'::jsonb, 6, true),
+  ('whatsapp_cta', 'Order on WhatsApp', '{"heading":"Order on WhatsApp","text":"Have a question about a piece or your size? Send us a message on WhatsApp.","button_label":"Chat on WhatsApp"}'::jsonb, 7, true)
 ) as v(type, title, config, position, is_visible)
 where not exists (select 1 from public.homepage_sections);
 

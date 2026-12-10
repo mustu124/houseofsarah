@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { formatINR, whatsappUrl } from "@/lib/format";
 import { WhatsAppIcon } from "./Icons";
+import ReviewsCarousel from "./ReviewsCarousel";
 
 export function SectionHead({ script, title }) {
   if (!script && !title) return null;
@@ -25,10 +26,15 @@ export function SectionHead({ script, title }) {
  * Text is rendered as React text (escaped), never as HTML.
  */
 
-/** hero: background image, eyebrow, heading, sub-heading, button */
+/**
+ * hero: image, eyebrow, heading, sub-heading, button.
+ * layout "cover": the photo fills the width with the text on top.
+ * layout "split": on computers, text on the left and the whole photo on the
+ * right (for tall photos); on phones it looks the same as "cover".
+ */
 export function Hero({ config: c }) {
   return (
-    <section className="hero">
+    <section className={`hero${c.layout === "split" ? " hero--split" : ""}`}>
       {c.image && <img className="hero__img" src={c.image} alt="" fetchPriority="high" decoding="async" />}
       <div className="hero__content">
         {c.eyebrow && <span className="hero__eyebrow">{c.eyebrow}</span>}
@@ -135,6 +141,52 @@ export function TextBlock({ config: c }) {
       <div className="wrap text-block">
         <SectionHead title={c.heading} />
         {c.body && <p style={{ whiteSpace: "pre-line" }}>{c.body}</p>}
+      </div>
+    </section>
+  );
+}
+
+/** gallery: client photos in a grid (2 columns on phones, 4 on computers). Hidden with no photos. */
+export function ClientGallery({ config: c }) {
+  const images = c.images || [];
+  if (!images.length) return null;
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead title={c.title} />
+        <ul className="client-grid" role="list">
+          {images.map((src, i) => (
+            <li key={src} className="client-grid__item">
+              <img src={src} alt={`A House of Sarah client, photo ${i + 1} of ${images.length}`} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** reviews: real customer reviews added by the owner, as cards in a swipeable row. */
+export function Reviews({ config: c }) {
+  const items = c.items || [];
+  if (!items.length) return null;
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead title={c.title} />
+        <ReviewsCarousel label={c.title || "Customer reviews"}>
+          {items.map((r, i) => (
+            <li key={i} className="review">
+              <figure>
+                <span className="review__mark" aria-hidden="true">
+                  “
+                </span>
+                <blockquote className="review__text">{r.text}</blockquote>
+                {r.name && <figcaption className="review__name">{r.name}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ReviewsCarousel>
       </div>
     </section>
   );

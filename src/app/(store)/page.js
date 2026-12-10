@@ -1,5 +1,5 @@
 import { getAllProducts, getCategories, getSections, getSettings, productsForSection, sectionCategory } from "@/lib/data";
-import { Banner, CategoryGrid, Hero, Marquee, ProductSection, TextBlock, WhatsAppCta } from "@/components/Sections";
+import { Banner, CategoryGrid, ClientGallery, Hero, Marquee, ProductSection, Reviews, TextBlock, WhatsAppCta } from "@/components/Sections";
 
 /** Home page: homepage_sections rendered in position order (already sorted by getSections). */
 export default async function HomePage() {
@@ -42,6 +42,10 @@ export default async function HomePage() {
             return <Banner key={s.id} config={c} />;
           case "text":
             return <TextBlock key={s.id} config={c} />;
+          case "gallery":
+            return <ClientGallery key={s.id} config={c} />;
+          case "reviews":
+            return <Reviews key={s.id} config={c} />;
           case "whatsapp_cta":
             return <WhatsAppCta key={s.id} config={c} settings={settings} />;
           default:

@@ -72,7 +72,9 @@ Every **Save** in the admin panel updates the live website within seconds. If a 
 | **Categories** (add, rename, reorder, hide, card photo) | **Admin → Categories**. Deleting a category doesn't delete its products; they become uncategorised. |
 | A product's category | Admin → Products → Edit → Category |
 | Products, prices, photos, sizes, "new arrival" | Admin → Products |
-| **Homepage** (hero, info strip, category cards, product grids, banners, text, WhatsApp block) | **Admin → Homepage**: add, edit, hide, reorder or remove sections |
+| **Homepage** (hero, info strip, category cards, product grids, banners, text, client photos, customer reviews, WhatsApp block) | **Admin → Homepage**: add, edit, hide, reorder or remove sections |
+| Client photos and customer reviews | Admin → Homepage → **Client photos** / **Customer reviews** → Edit. Only real photos and reviews, shared with permission. |
+| Product details (Silhouette & Fit, Care Instructions, Colour) | Admin → Products → Edit → Product details. One point per line as `Label: text`; the label shows in bold. |
 
 Photos uploaded in the admin panel are resized and converted to WebP in the browser before upload. iPhone HEIC photos only work in Safari; in other browsers, export them as JPG first.
 

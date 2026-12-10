@@ -27,7 +27,7 @@ export default function CartView({ whatsappNumber, greeting, freeGiftThreshold }
     );
   }
 
-  const total = subtotal; // shipping is confirmed on WhatsApp, so nothing is added here
+  const total = subtotal; // shipping (PAN India) is arranged on WhatsApp, so nothing is added here
   const message = buildOrderMessage({ items: available, greeting });
   const href = available.length ? whatsappUrl(whatsappNumber, message) : null;
   const gift = Number(freeGiftThreshold) > 0 ? Number(freeGiftThreshold) : null;
@@ -57,7 +57,7 @@ export default function CartView({ whatsappNumber, greeting, freeGiftThreshold }
           </div>
           <div>
             <dt>Shipping</dt>
-            <dd>Confirmed on WhatsApp</dd>
+            <dd>PAN India</dd>
           </div>
           <div className="summary__total">
             <dt>Total</dt>

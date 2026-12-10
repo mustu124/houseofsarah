@@ -10,8 +10,12 @@
  * must be site paths, https, mailto: or tel:; images must be site paths or
  * https URLs.
  *
- * Field kinds: text, textarea, number, lines (array of strings), image, source.
+ * Field kinds: text, textarea, number, lines (array of strings), image,
+ * images (list of photos), reviews (list of {text, name}), select, source.
  */
+
+export const MAX_GALLERY_IMAGES = 24;
+export const MAX_REVIEWS = 20;
 
 export const PRODUCT_GRID_MIN = 1;
 export const PRODUCT_GRID_MAX = 12;
@@ -23,11 +27,21 @@ export const SECTION_TYPES = {
       { key: "eyebrow", label: "Eyebrow (small line above the heading)", kind: "text" },
       { key: "heading", label: "Heading", kind: "text" },
       { key: "subheading", label: "Sub-heading", kind: "text" },
-      { key: "image", label: "Background image", kind: "image", maxSide: 1920 },
+      { key: "image", label: "Image", kind: "image", maxSide: 1920 },
+      {
+        key: "layout",
+        label: "Layout on computers",
+        kind: "select",
+        options: [
+          { value: "cover", label: "Photo fills the width, text on top (best for wide photos)" },
+          { value: "split", label: "Text on the left, photo on the right (best for tall photos)" },
+        ],
+      },
       { key: "cta_label", label: "Button label", kind: "text" },
       { key: "cta_href", label: "Button link", kind: "href", placeholder: "/shop" },
     ],
-    defaults: { eyebrow: "", heading: "New collection", subheading: "", image: "", cta_label: "Shop now", cta_href: "/shop" },
+    defaults: { eyebrow: "", heading: "New collection", subheading: "", image: "", layout: "cover", cta_label: "Shop now", cta_href: "/shop" },
+    hint: "On phones the photo always fills the screen with the text on top.",
   },
   marquee: {
     label: "Scrolling info strip",
@@ -66,7 +80,24 @@ export const SECTION_TYPES = {
       { key: "body", label: "Text (line breaks are kept)", kind: "textarea" },
     ],
     defaults: { heading: "", body: "" },
-    hint: "Can be used for real customer testimonials. Only add real words from real customers, with their permission.",
+  },
+  gallery: {
+    label: "Client photos",
+    fields: [
+      { key: "title", label: "Title", kind: "text" },
+      { key: "images", label: "Photos", kind: "images", maxSide: 900 },
+    ],
+    defaults: { title: "The House of Sarah Family", images: [] },
+    hint: "Photos of real clients wearing House of Sarah, shared with their permission. Shown in a grid; the section is hidden while it has no photos.",
+  },
+  reviews: {
+    label: "Customer reviews",
+    fields: [
+      { key: "title", label: "Title", kind: "text" },
+      { key: "items", label: "Reviews", kind: "reviews" },
+    ],
+    defaults: { title: "Happy Customers", items: [] },
+    hint: "Only add real reviews from real customers, in their own words, with their permission.",
   },
   whatsapp_cta: {
     label: "WhatsApp call-to-action",
@@ -169,6 +200,18 @@ export function normalizeConfig(type, raw, rowTitle) {
         break;
       case "source":
         out[f.key] = cleanSource(v);
+        break;
+      case "select":
+        out[f.key] = f.options.some((o) => o.value === v) ? v : def.defaults[f.key];
+        break;
+      case "images":
+        out[f.key] = (Array.isArray(v) ? v : []).map(safeImage).filter(Boolean).slice(0, MAX_GALLERY_IMAGES);
+        break;
+      case "reviews":
+        out[f.key] = (Array.isArray(v) ? v : [])
+          .map((r) => ({ text: plainText(r?.text, 1500), name: plainText(r?.name, 80) }))
+          .filter((r) => r.text)
+          .slice(0, MAX_REVIEWS);
         break;
       default:
         out[f.key] = plainText(v, 300);

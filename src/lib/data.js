@@ -89,7 +89,7 @@ export async function getSections() {
 /** The WHOLE active catalogue in ONE query. Filter in memory elsewhere. */
 export async function getAllProducts() {
   const sb = publicClient();
-  if (!sb) return seedProducts.map((p) => normalizeProduct({ id: p.slug, ...p }));
+  if (!sb) return seedProducts.filter((p) => p.is_active).map((p) => normalizeProduct({ id: p.slug, ...p }));
   const rows = await read(
     "products",
     sb

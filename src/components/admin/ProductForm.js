@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { formatINR, slugify } from "@/lib/format";
 import { deleteImages } from "@/lib/admin-images";
-import { DEFAULT_SIZES } from "@/lib/seed";
+import { CARE_INSTRUCTIONS, DEFAULT_SIZES } from "@/lib/seed";
 import { useAdmin } from "./AdminShell";
 import { ImageList } from "./ImageField";
 
@@ -216,19 +216,29 @@ export default function ProductForm({ id }) {
             </div>
           </div>
           <div className="field">
-            <label htmlFor="p-desc">Description</label>
+            <label htmlFor="p-desc">Product details</label>
             <textarea
               id="p-desc"
               className="a-input"
               rows={7}
               value={d.description}
               onChange={(e) => set("description", e.target.value)}
-              placeholder={"Fabric: …\nDetails: …\nWash care: …"}
+              placeholder={`Silhouette & Fit: …\nCare Instructions: ${CARE_INSTRUCTIONS}\nColour: …`}
               aria-describedby="p-desc-hint"
             />
             <small className="a-hint" id="p-desc-hint">
-              One point per line, written as <b>Label: text</b> (for example Fabric, Finish, Details, Wash care). The label shows in bold on the product page.
-              {!/^\s*wash care\s*:/im.test(d.description) && <> Please add a <b>Wash care:</b> line.</>}
+              One point per line, written as <b>Label: text</b>, usually <b>Silhouette &amp; Fit</b>, <b>Care Instructions</b> and <b>Colour</b>. The label shows in bold on the
+              product page.
+              {!/^\s*care instructions\s*:/im.test(d.description) && (
+                <>
+                  {" "}
+                  Please add a <b>Care Instructions:</b> line.{" "}
+                  <button type="button" className="a-link" onClick={() => set("description", `${d.description.trim()}\nCare Instructions: ${CARE_INSTRUCTIONS}`.trim())}>
+                    Add the standard one
+                  </button>
+                </>
+              )}
+              {!/^\s*colour\s*:/im.test(d.description) && <> Please add a <b>Colour:</b> line.</>}
             </small>
           </div>
           <div className="field">
